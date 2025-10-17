@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sleek Registration App</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter Font -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6; /* Light gray background */
+        }
+        .app-container {
+            min-height: 100vh;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 flex items-center justify-center app-container">
+
+    <div id="main-content" class="w-full max-w-xl mx-auto p-4 sm:p-8">
+        
+        <!-- App Container Card -->
+        <div class="bg-white shadow-2xl rounded-xl overflow-hidden transition-all duration-500">
+            
+            <!-- Header/Branding -->
+            <header class="bg-indigo-600 p-6 text-white text-center rounded-t-xl">
+                <h1 class="text-3xl font-extrabold tracking-tight">
+                    Welcome to Synapse
+                </h1>
+                <p class="text-indigo-200 mt-1 text-sm">Your modern journey starts here.</p>
+            </header>
+
+            <!-- --- LANDING PAGE VIEW (Default) --- -->
+            <div id="landing-view" class="p-8 transition-opacity duration-300">
+                <div class="text-center">
+                    <!-- Placeholder Image/Icon -->
+                    <div class="mx-auto flex items-center justify-center h-20 w-20 rounded-full bg-indigo-100 mb-6">
+                        <svg class="h-10 w-10 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.108a8.075 8.075 0 014.582 4.582-1.928 1.928 0 000-3.149z"></path></svg>
+                    </div>
+                    
+                    <h2 class="text-3xl font-bold text-gray-900">
+                        Unlock Your Potential
+                    </h2>
+                    <p class="mt-4 text-gray-600 leading-relaxed">
+                        Join our platform today to access exclusive content, personalized dashboards, and a growing community of innovators. Registration is quick, easy, and completely free.
+                    </p>
+                    
+                    <button 
+                        id="register-button" 
+                        onclick="showRegistration()" 
+                        class="mt-8 w-full sm:w-auto px-6 py-3 border border-transparent text-base font-medium rounded-lg shadow-lg text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-500 focus:ring-opacity-50 transition duration-150 ease-in-out transform hover:scale-[1.02] active:scale-[0.98]">
+                        Register Now
+                    </button>
+                </div>
+            </div>
+
+            <!-- --- REGISTRATION FORM VIEW (Hidden) --- -->
+            <div id="registration-view" class="p-8 hidden transition-opacity duration-300">
+                <h2 class="text-2xl font-bold text-gray-900 text-center mb-6">
+                    Create Your Account
+                </h2>
+                
+                <form id="registration-form" class="space-y-6">
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-gray-700">Full Name</label>
+                        <input type="text" id="name" name="name" required placeholder="John Doe" class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500 transition duration-150">
+                    </div>
+                    
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700">Email Address</label>
+                        <input type="email" id="email" name="email" required placeholder="you@example.com" class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500 transition duration-150">
+                    </div>
+                    
+                    <div>
+                        <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+                        <input type="password" id="password" name="password" required minlength="8" placeholder="Minimum 8 characters" class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500 transition duration-150">
+                    </div>
+                    
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 pt-2">
+                        <button 
+                            type="submit" 
+                            class="flex-1 px-6 py-3 border border-transparent text-base font-medium rounded-lg shadow-md text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-4 focus:ring-green-500 focus:ring-opacity-50 transition duration-150 ease-in-out transform hover:scale-[1.01] active:scale-[0.99]">
+                            Submit Registration
+                        </button>
+                        <button 
+                            type="button" 
+                            onclick="showLanding()" 
+                            class="flex-1 px-6 py-3 border border-gray-300 text-base font-medium rounded-lg shadow-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-4 focus:ring-indigo-500 focus:ring-opacity-50 transition duration-150 ease-in-out">
+                            Back to Home
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- --- Success Message Modal (Hidden) --- -->
+            <div id="success-modal" class="hidden absolute inset-0 bg-white bg-opacity-90 flex items-center justify-center p-8">
+                <div class="text-center">
+                    <div class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-green-100 mb-6">
+                        <svg class="h-8 w-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900">Success!</h3>
+                    <p class="mt-2 text-gray-600">Your account has been created successfully. Welcome aboard!</p>
+                    <button 
+                        onclick="showLanding()" 
+                        class="mt-6 px-4 py-2 border border-transparent text-sm font-medium rounded-lg shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-500 focus:ring-opacity-50 transition duration-150">
+                        Go Home
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <footer class="mt-6 text-center text-gray-500 text-xs">
+            &copy; 2025 Synapse Platform. All rights reserved.
+        </footer>
+    </div>
+
+    <script>
+        const landingView = document.getElementById('landing-view');
+        const registrationView = document.getElementById('registration-view');
+        const registrationForm = document.getElementById('registration-form');
+        const successModal = document.getElementById('success-modal');
+        const mainCard = document.querySelector('.shadow-2xl');
+
+        // Function to show the registration form
+        function showRegistration() {
+            // Apply a minor card size transition for visual effect
+            mainCard.classList.add('lg:max-w-xl'); 
+            mainCard.classList.remove('lg:max-w-lg');
+            
+            landingView.classList.add('hidden');
+            registrationView.classList.remove('hidden');
+            
+            // Ensure success modal is hidden
+            successModal.classList.add('hidden');
+        }
+
+        // Function to show the landing page
+        function showLanding() {
+            // Revert card size transition
+            mainCard.classList.remove('lg:max-w-xl'); 
+            mainCard.classList.add('lg:max-w-lg'); 
+            
+            registrationView.classList.add('hidden');
+            landingView.classList.remove('hidden');
+            
+            // Hide success modal
+            successModal.classList.add('hidden');
+        }
+
+        // Function to show success message and reset form
+        function showSuccess() {
+            landingView.classList.add('hidden');
+            registrationView.classList.add('hidden');
+            
+            successModal.classList.remove('hidden');
+            registrationForm.reset();
+        }
+
+        // Handle form submission
+        registrationForm.addEventListener('submit', async function(event) {
+            event.preventDefault();
+            
+            // Simple validation check (browser handles most of it due to 'required' attributes)
+            if (!registrationForm.checkValidity()) {
+                // If form is invalid, let the browser show its error messages
+                registrationForm.reportValidity();
+                return;
+            }
+
+            // In a real application, you would send this data to a server (e.g., using fetch)
+            const formData = new FormData(registrationForm);
+            const data = Object.fromEntries(formData.entries());
+
+            console.log('Simulated form submission data:', data);
+
+            // --- SIMULATE API CALL / PROCESSING TIME ---
+            // We simulate a network delay before showing success
+            
+            // Disable button and show a loading state (optional but good UX)
+            const submitButton = registrationForm.querySelector('button[type="submit"]');
+            const originalText = submitButton.innerHTML;
+            submitButton.innerHTML = 'Processing...';
+            submitButton.disabled = true;
+
+            await new Promise(resolve => setTimeout(resolve, 1500)); 
+
+            // Re-enable and restore button text
+            submitButton.innerHTML = originalText;
+            submitButton.disabled = false;
+            // ------------------------------------------
+            
+            // Show the success message after the simulated submission
+            showSuccess();
+        });
+        
+        // Initialize: Ensure the landing view is visible when the page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            showLanding();
+        });
+        
+    </script>
+</body>
+</html>
